@@ -129,7 +129,7 @@ public class RNPureJwtModule extends ReactContextBaseJavaModule {
         JwtParser parser = Jwts.parser().setSigningKey(this.toBase64(secret));
 
         try {
-            Jwt parsed = parser.parse(token);
+            Jwt parsed = parser.parseClaimsJws(token);
             getResponse(parsed, callback);
         } catch (MalformedJwtException e) {
             callback.reject("2", "The JWT is invalid.");
